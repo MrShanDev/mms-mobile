@@ -1,10 +1,9 @@
+import { isLoggedIn, goLogin } from '@/common/auth.js'
+
 export const Mixins = {
-	onLoad(){
-		let userInfo = uni.getStorageSync('userInfo') || '';
-		if (!userInfo.id) {
-			uni.$u.route({
-				url: '/pages_Me/login/login'
-			})
+	onLoad() {
+		if (!isLoggedIn()) {
+			goLogin()
 		}
-	},
+	}
 }
