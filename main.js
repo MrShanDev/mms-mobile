@@ -27,6 +27,10 @@ Vue.prototype.$store = store;
 import {utils} from '@/common/utils.js'
 Vue.prototype.$ut = utils;
 
+// 挂载登录态辅助（纯前端，不改后端接口）
+import auth from '@/common/auth.js'
+Vue.prototype.$auth = auth;
+
 //引入请求封装，将app参数传递到配置中
 require('@/common/http/request.js')(app)
 // #ifdef MP

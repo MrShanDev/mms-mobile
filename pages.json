@@ -45,8 +45,11 @@
 		}
     ],
     "easycom" : {
+        "autoscan" : true,
         "^sumer-pages-(.*)$" : "@/components/sumer-components/pages/$1.vue",
-        "^sumer-(.*)$" : "@/components/sumer-components/$1/$1.vue"
+        "^sumer-(.*)$" : "@/components/sumer-components/$1/$1.vue",
+        "^network-tip$" : "@/components/network-tip/network-tip.vue",
+        "^empty-content$" : "@/components/empty-content/empty-content.vue"
     },
     //分包配置
     "subPackages" : [],

@@ -1,53 +1,40 @@
 import { tokenAout } from '@/common/http/api.js'
+import { goLogin, isLoggedIn } from '@/common/auth.js'
+import { mapMutations } from 'vuex'
+
 export const Mixins = {
-	data(){
+	data() {
 		return {
-			isBack: 1,
+			isBack: 1
 		}
 	},
-	mounted(){
-		// console.log(this.isBack, '///')
-	},
 	// #ifdef APP-PLUS
-	onBackPress(event){
-		console.log(event, 'event退出',this.isBack)
-		if(event.from == 'backbutton'){
-			if(this.isBack == 0){
-				plus.runtime.quit();
+	onBackPress(event) {
+		if (event.from == 'backbutton') {
+			if (this.isBack == 0) {
+				plus.runtime.quit()
 			}
-			plus.nativeUI.toast('再滑一次退出应用');
-			this.isBack = 0;
-			return true;
-			// if (uni.getSystemInfoSync().platform === 'ios') { 
-			// 	plus.runtime.launchApplication({ action: 'QUIT' }); 
-			// }
+			plus.nativeUI.toast('再滑一次退出应用')
+			this.isBack = 0
+			return true
 		}
 	},
 	// #endif
-	onLoad(){
-		let userInfo = uni.getStorageSync('userInfo') || '';
-		if (!userInfo.id) {
-			this.$ut.isClick({
-				"type": 1,
-				"url": '/pages_Me/login/login'
-			})
+	onLoad() {
+		if (!isLoggedIn()) {
+			goLogin()
 		}
 	},
-	// onShow(){
-	// 	this.tokenAoutHttp();
-	// },
-	methods:{
-		// 自动登录
+	methods: {
+		...mapMutations(['login']),
 		async tokenAoutHttp() {
-			await tokenAout({}).then(res => {
+			try {
+				const res = await tokenAout({})
 				this.login(res.data)
-			}).catch(e => {
-				this.$ut.msg(e.msg)
-				this.$ut.isClick({
-					"type": 1,
-					"url": '/pages_Me/login/login'
-				})
-			});
-		},
+			} catch (e) {
+				if (this.$ut) this.$ut.msg((e && e.msg) || '请重新登录')
+				goLogin()
+			}
+		}
 	}
 }
